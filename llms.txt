@@ -2,7 +2,7 @@
 
 > Welcome to Gridea Pro
 
-## Other posts
+## 其他文章
 
 - [念念不忘，必有回响 —— Gridea Pro，我们回来了](https://xuyuxin-ql.github.io/post/hello-gridea-pro/): 你好，欢迎来到 Gridea Pro。 如果你正在读这篇文章，说明你已经迈出了最重要的一步——决定拥有一个属于自己的博客。
 - [Gridea Pro 完全上手指南 —— 从写作到发布，一篇搞定](https://xuyuxin-ql.github.io/post/quick-start/): 这篇指南会带你一步一步熟悉 Gridea Pro 的界面和操作，从写第一篇文章到把博客发布到互联网上。
