@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xuyuxin-ql.github.io/sitemap.xml
