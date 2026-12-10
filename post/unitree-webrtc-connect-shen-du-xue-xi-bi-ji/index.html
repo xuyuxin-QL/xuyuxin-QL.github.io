@@ -1,0 +1,1383 @@
+<html>
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content="Gridea Pro 1.3.1">
+<title>Unitree WebRTC Connect 深度学习笔记 | Gridea Pro</title>
+<link rel="shortcut icon" href="/favicon.ico?v=1796862314">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@2.3.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="/styles/main.css">
+<link rel="alternate" type="application/rss+xml" title="Unitree WebRTC Connect 深度学习笔记 | Gridea Pro - RSS Feed" href="/feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700">
+
+
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="入门" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
+    <script src="//cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.5.1/build/highlight.min.js"></script>
+  <meta name="description" content="项目版本：pyproject.toml 里是 2.4.1。 笔记覆盖：README.md + unitree_webrtc_connect/ 全部核心代码 + examples/ 代表性示例。 一分钟总览: 这个项目只做一件事：用 Python 冒充 Unitree 官方手机 App，跟机器人建立一条 WebRTC 连接，然后在这条连接上收发控&amp;hellip;">
+<link rel="canonical" href="https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Unitree WebRTC Connect 深度学习笔记","url":"https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/","description":"项目版本：pyproject.toml 里是 2.4.1。 笔记覆盖：README.md + unitree_webrtc_connect/ 全部核心代码 + examples/ 代表性示例。 一分钟总览: 这个项目只做一件事：用 Python 冒充 Unitree 官方手机 App，跟机器人建立一条 WebRTC 连接，然后在这条连接上收发控\u0026hellip;","datePublished":"2026-12-10T00:54:52+08:00","dateModified":"2026-12-09T18:24:49+08:00","author":{"@type":"Person","name":"Gridea Pro","url":"https://xuyuxin-ql.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xuyuxin-ql.github.io/images/avatar.png"},"name":"Gridea Pro"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xuyuxin-ql.github.io","name":"Gridea Pro","position":1},{"@type":"ListItem","item":"https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/","name":"Unitree WebRTC Connect 深度学习笔记","position":2}]}</script>
+<meta property="og:title" content="Unitree WebRTC Connect 深度学习笔记">
+<meta property="og:description" content="项目版本：pyproject.toml 里是 2.4.1。 笔记覆盖：README.md + unitree_webrtc_connect/ 全部核心代码 + examples/ 代表性示例。 一分钟总览: 这个项目只做一件事：用 Python 冒充 Unitree 官方手机 App，跟机器人建立一条 WebRTC 连接，然后在这条连接上收发控&amp;hellip;">
+<meta property="og:url" content="https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Gridea Pro">
+<meta property="og:image" content="https://xuyuxin-ql.github.io/images/avatar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/">
+<meta name="twitter:title" content="Unitree WebRTC Connect 深度学习笔记">
+<meta name="twitter:description" content="项目版本：pyproject.toml 里是 2.4.1。 笔记覆盖：README.md + unitree_webrtc_connect/ 全部核心代码 + examples/ 代表性示例。 一分钟总览: 这个项目只做一件事：用 Python 冒充 Unitree 官方手机 App，跟机器人建立一条 WebRTC 连接，然后在这条连接上收发控&amp;hellip;">
+<meta name="twitter:image" content="https://xuyuxin-ql.github.io/images/avatar.png">
+</head>
+  <body>
+    <div class="main">
+      <div class="main-content">
+        <div class="site-header">
+  <a href="https://xuyuxin-ql.github.io">
+  <img class="avatar" src="https://xuyuxin-ql.github.io/images/avatar.png?v=1796862314" alt="">
+  </a>
+  <h1 class="site-title">
+    Gridea Pro
+  </h1>
+  <p class="site-description">
+    Welcome to Gridea Pro
+  </p>
+  <div class="menu-container">
+    
+      
+        <a href="/" class="menu">
+          首页
+        </a>
+      
+    
+      
+        <a href="/post" class="menu">
+          博客
+        </a>
+      
+    
+      
+        <a href="/memos" class="menu">
+          闪念
+        </a>
+      
+    
+      
+        <a href="/archives" class="menu">
+          归档
+        </a>
+      
+    
+      
+        <a href="/tags" class="menu">
+          标签
+        </a>
+      
+    
+      
+        <a href="/links" class="menu">
+          项目研究笔记
+        </a>
+      
+    
+      
+        <a href="/post/about" class="menu">
+          关于
+        </a>
+      
+    
+  </div>
+  <div class="social-container">
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  </div>
+</div>
+
+        <div class="post-detail">
+          <article class="post">
+            <h2 class="post-title">
+              Unitree WebRTC Connect 深度学习笔记
+            </h2>
+            <div class="post-info">
+              <span>
+                2026-12-10
+              </span>
+              <span>
+                51 分钟阅读
+              </span>
+              
+                <a href="/category/default/" class="post-tag post-category">
+                  默认分类
+                </a>
+              
+              
+                <a href="/tag/getting-started/" class="post-tag">
+                  # 入门
+                </a>
+              
+            </div>
+            
+            <div class="post-content-wrapper">
+              <div class="post-content" v-pre>
+                <p>项目版本：pyproject.toml 里是 2.4.1。<br />
+笔记覆盖：<a href="http://README.md">README.md</a> + unitree_webrtc_connect/ 全部核心代码 + examples/ 代表性示例。</p>
+<blockquote>
+<p>一分钟总览:<br />
+这个项目只做一件事：用 Python 冒充 Unitree 官方手机 App，跟机器人建立一条 WebRTC 连接，然后在这条连接上收发控制指令和音视频。</p>
+</blockquote>
+<p>它不负责运动算法、不负责 SLAM、不负责视觉识别。它是通信驱动层——类比：它是“电话线和接线员”，不是“打电话的人”。<br />
+整项目只有约 4600 行核心代码，三条主线：</p>
+<table>
+<thead>
+<tr>
+<th>主线</th>
+<th>解决的问题</th>
+<th>主要文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连接建立</td>
+<td>怎么把电话打通（认证 + 信令 + ICE）</td>
+<td><code>webrtc_driver.py</code>、<code>unitree_auth.py</code>、<code>unitree_cloud.py</code>、<code>encryption.py</code>、<code>multicast_scanner.py</code></td>
+</tr>
+<tr>
+<td>数据通道</td>
+<td>打通后怎么“说话”（订阅 / 请求 / 响应 / 心跳）</td>
+<td><code>webrtc_datachannel.py</code>、<code>msgs/*.py</code></td>
+</tr>
+<tr>
+<td>业务能力</td>
+<td>说什么（控制、状态、音视频、雷达）</td>
+<td><code>constants.py</code>、<code>webrtc_audio.py</code>、<code>webrtc_video.py</code>、<code>webrtc_audiohub.py</code>、<code>lidar/</code></td>
+</tr>
+</tbody>
+</table>
+<p>一句话记住架构：</p>
+<pre><code>UnitreeWebRTCConnection   ← 你用的门面（ facade ）
+        │
+        ├── pc (RTCPeerConnection)  ← aiortc 管的&quot;电话机&quot;
+        │       ├── datachannel     ← 发指令的&quot;微信聊天窗口&quot;
+        │       ├── audio           ← 麦克风/喇叭
+        │       └── video           ← 摄像头
+        │
+        └── datachannel 内部
+                ├── pub_sub          ← 收发消息 + 订阅
+                ├── future_resolver  ← 把&quot;回应&quot;配对给&quot;请求&quot;
+                ├── heartbeat        ← 定时问&quot;在吗&quot;
+                ├── validation       ← 対暗号
+                └── rtc_inner_req    ← 查网络状态、传文件
+</code></pre>
+<ol>
+<li>项目构思：为什么会有这个项目</li>
+</ol>
+<p>1.1 背景</p>
+<p>Unitree 的 Go2 / G1 / R1 / As2 / H2 官方手机 App 是通过 WebRTC 连机器人的。WebRTC 本来是浏览器视频通话技术（微信视频、Google Meet 那一套），Unitree 把它拿来控制机器人：</p>
+<ul>
+<li>数据通道（DataChannel）：传控制指令和状态，相当于“文字聊天”。</li>
+<li>音视频轨道（Track）：摄像头画面、麦克风声音，相当于“视频通话”。</li>
+</ul>
+<blockquote>
+<p>项目作者做的事：逆向/复刻这套协议，让 Python 也能当那个“手机 App”，不需要越狱、不需要改固件。</p>
+</blockquote>
+<p>1.2 为什么不用 ROS2 / DDS 直接连</p>
+<p>机器人内部确实用 DDS，但对外（App 通道）只暴露 WebRTC。走 WebRTC 的好处：</p>
+<ol>
+<li>跨网：局域网不通就走 Unitree 云端 TURN 中继（Remote 模式）。</li>
+<li>免改固件：用官方通道，固件升级不影响。</li>
+<li>一条连接全搞定：控制、状态、视频、音频、文件都在同一条连接里。</li>
+</ol>
+<blockquote>
+<p>代价：协议是私有的、没文档，代码里大量 data1、data2、api_id=7101 这种“魔法数字”——因为这是对固件行为的复刻，不是自己设计的协议。</p>
+</blockquote>
+<p>1.3 从目标反推设计（这是读任何项目都该有的思考）</p>
+<table>
+<thead>
+<tr>
+<th>设计目标</th>
+<th>采取的做法</th>
+<th>代码位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户不关心协议细节</td>
+<td>一个门面类 <code>UnitreeWebRTCConnection</code> 包住全部</td>
+<td><code>webrtc_driver.py</code></td>
+</tr>
+<tr>
+<td>支持 5 种机型、多种固件</td>
+<td>常量字典集中管理 topic/api_id/FSM；启动时按 <code>device_type</code> 选云端命名空间和组播组</td>
+<td><code>constants.py</code>、<code>unitree_cloud.py:81</code></td>
+</tr>
+<tr>
+<td>请求-响应要能配对</td>
+<td>每个请求生成/提取 uuid，用 uuid 当 key 存 <code>Future</code></td>
+<td><code>future_resolver.py:11</code></td>
+</tr>
+<tr>
+<td>大规模状态推送不能逐个回请求</td>
+<td><code>subscribe(topic, callback)</code> 订阅模式</td>
+<td><code>pub_sub.py:145</code></td>
+</tr>
+<tr>
+<td>连接假死要能发现</td>
+<td>应用层心跳 + 7 秒无响应判定死亡</td>
+<td><code>heartbeat.py</code></td>
+</tr>
+<tr>
+<td>大文件/点云不能一次塞进一帧</td>
+<td>分片 + 重组逻辑</td>
+<td><code>future_resolver.py:56</code>、<code>rtc_inner_req.py:98</code></td>
+</tr>
+<tr>
+<td>云端有 WAF 拦脚本</td>
+<td>用 <code>curl_cffi</code> 模拟浏览器 TLS 指纹</td>
+<td><code>unitree_cloud.py:1-19</code></td>
+</tr>
+<tr>
+<td>第三方库行为跟机器人不兼容</td>
+<td>导入时 monkey patch <code>aioice</code> 和 <code>aiortc</code></td>
+<td><code>__init__.py:1-41</code></td>
+</tr>
+</tbody>
+</table>
+<p>1.4 能力边界（README 里的矩阵很重要）</p>
+<ul>
+<li>Go2：功能最全（控制、视频、音频、雷达、避障、VUI）。</li>
+<li>G1/R1：人形，走 loco api，用 FSM 状态切换；R1/新固件的 G1 需要 AES key。</li>
+<li>As2/H2：Unitree Explorer 系列，共用 AppName: B2 账号空间，允许多客户端同时连。</li>
+<li>Go2/G1/R1 只允许一个 WebRTC 客户端，第二个会被拒（RobotBusyError）。这一点直接决定了“跑第二个脚本前先关掉手机 App”。</li>
+</ul>
+<ol start="2">
+<li>WebRTC 到底是什么</li>
+</ol>
+<p>2.1 用打电话类比</p>
+<table>
+<thead>
+<tr>
+<th>现实</th>
+<th>WebRTC 术语</th>
+<th>本项目里的对应物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拨号号码</td>
+<td>SDP Offer / Answer</td>
+<td><code>conn.pc.createOffer()</code> → 发给机器人 → 拿回 Answer</td>
+</tr>
+<tr>
+<td>查对方在哪个基站</td>
+<td>ICE / STUN</td>
+<td>局域网直连；远程模式用 Google STUN</td>
+</tr>
+<tr>
+<td>信号不好时走中转</td>
+<td>TURN</td>
+<td>Unitree 云端 TURN（<code>fetch_turn_server_info</code>）</td>
+</tr>
+<tr>
+<td>确认是你本人</td>
+<td>DTLS 握手 + 数据通道 validation</td>
+<td><code>__init__.py</code> 的证书算法 patch + <code>validation.py</code> 的 MD5 暗号</td>
+</tr>
+<tr>
+<td>通话中的文字聊天</td>
+<td>DataChannel</td>
+<td><code>conn.datachannel.pub_sub</code></td>
+</tr>
+<tr>
+<td>视频画面</td>
+<td>video track</td>
+<td><code>conn.video.add_track_callback(...)</code></td>
+</tr>
+<tr>
+<td>麦克风声音</td>
+<td>audio track</td>
+<td><code>conn.audio.add_track_callback(...)</code></td>
+</tr>
+<tr>
+<td>“喂？还在吗？”</td>
+<td>心跳</td>
+<td>每 2 秒一次 <code>heartbeat</code> 消息</td>
+</tr>
+</tbody>
+</table>
+<p>2.2 连接建立的完整顺序（背下来，后面全靠它）</p>
+<pre><code>你的 Python                              机器人 / 云端
+    │                                        │
+    │ 1. 生成 SDP Offer (描述我支持什么)       │
+    │ 2. 信令：POST Offer ──────────────────► │
+    │                                        │ 3. 生成 SDP Answer
+    │ 4. 信令：◄───────────────────── Answer  │
+    │ 5. setRemoteDescription                │
+    │                                        │
+    │ 6. ICE 打洞 + DTLS 握手（aiortc 自动做） │
+    │ 7. DataChannel &quot;open&quot;                  │
+    │                                        │
+    │ 8. 发 validation 暗号 ─────────── ────► │
+    │ 9. ◄──────────── &quot;Validation Ok.&quot;      │
+    │                                        │
+    │ 10. 开始心跳、查网络状态、收发业务消息    │
+</code></pre>
+<blockquote>
+<p>核心重点：第 2、4 步是私有协议（本项目自己实现），第 6 步是标准 WebRTC（aiortc 库做），第 8、9 步是 Unitree 应用层校验（容易被忽略，但没它就不能发消息）。</p>
+</blockquote>
+<p>2.3 为什么“连上了”不等于“能用”</p>
+<p>WebRTC 的 connectionState == “connected” 只说明网络层通了。机器人会在会话过期后仍让底层连接显示 connected，此时你 channel.send() 照样“成功”，但机器人不理你。所以项目必须自己加心跳看对方有没有回。这是理解 <a href="http://heartbeat.py">heartbeat.py</a> 存在意义的关键。</p>
+<ol start="3">
+<li>项目骨架与分层</li>
+</ol>
+<p>3.1 分层图</p>
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│ 用户代码 / examples                                      │
+│conn = UnitreeWebRTCConnection(...)  await conn.connect()│
+└──────────────────────────┬──────────────────────────────┘
+                           │
+┌──────────────────────────▼──────────────────────────────┐
+│ 门面层  webrtc_driver.py                                │
+│  选连接方式 / 建 PeerConnection / 注册事件 / 发 Offer     │
+└──────────┬───────────────────────────┬──────────────────┘
+┌──────────────────────────▼──────────────────────────────┐
+│ 门面层  webrtc_driver.py                                │
+│   选连接方式 / 建 PeerConnection / 注册事件 / 发 Offer    │
+└──────────┬───────────────────────────┬──────────────────┘
+           │                           │
+┌──────────▼───────────┐   ┌───────────▼──────────────────┐
+│ 连接支撑层            │   │ 通道层                        │
+│ unitree_auth.py      │   │ webrtc_datachannel.py        │
+│ unitree_cloud.py     │   │   ├─ msgs/pub_sub.py         │
+│ encryption.py        │   │   ├─ msgs/future_resolver.py │
+│ multicast_scanner.py │   │   ├─ msgs/heartbeat.py       │
+│ util.py              │   │   ├─ msgs/validation.py      │
+└──────────────────────┘   │   └─ msgs/rtc_inner_req.py   │
+                           └───────────┬──────────────────┘
+                                       │
+┌──────────────────────────────────────▼──────────────────┐
+│ 业务层                                                  │
+│ constants.py（协议字典） / webrtc_audio.py / video.py    │
+│ webrtc_audiohub.py / lidar/*                            │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<p>3.2 文件职责表</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>行数</th>
+<th>一句话职责</th>
+<th>什么时候读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__init__.py</code></td>
+<td>132</td>
+<td>两个 monkey patch + 统一导出公共 API</td>
+<td><strong>最先读</strong>，否则后面莫名其妙</td>
+</tr>
+<tr>
+<td><code>constants.py</code></td>
+<td>524</td>
+<td>协议字典：topic、api_id、FSM、错误码、电机名</td>
+<td>查表用，不用通读</td>
+</tr>
+<tr>
+<td><code>webrtc_driver.py</code></td>
+<td>335</td>
+<td>门面：连接生命周期、事件回调、SDP 交换</td>
+<td>主线 1</td>
+</tr>
+<tr>
+<td><code>unitree_auth.py</code></td>
+<td>360</td>
+<td>局域网/远程信令、加密解密、6 种类型化异常</td>
+<td>主线 1 重点</td>
+</tr>
+<tr>
+<td><code>unitree_cloud.py</code></td>
+<td>412</td>
+<td>模仿官方 App 访问云端（登录、设备列表、TURN、SDP 中继）</td>
+<td>主线 1（Remote）</td>
+</tr>
+<tr>
+<td><code>encryption.py</code></td>
+<td>131</td>
+<td>AES-ECB + RSA 加解密工具</td>
+<td>主线 1</td>
+</tr>
+<tr>
+<td><code>multicast_scanner.py</code></td>
+<td>149</td>
+<td>组播发现机器人 SN → IP</td>
+<td>主线 1</td>
+</tr>
+<tr>
+<td><code>util.py</code></td>
+<td>88</td>
+<td>token / 公钥 / TURN 的便捷函数 + 小工具</td>
+<td>辅助</td>
+</tr>
+<tr>
+<td><code>webrtc_datachannel.py</code></td>
+<td>222</td>
+<td>数据通道总线：消息路由、二进制解析、雷达解码入口</td>
+<td>主线 2 核心</td>
+</tr>
+<tr>
+<td><code>msgs/pub_sub.py</code></td>
+<td>166</td>
+<td>发布/订阅 API，四种发送方式</td>
+<td>主线 2 核心</td>
+</tr>
+<tr>
+<td><code>msgs/future_resolver.py</code></td>
+<td>143</td>
+<td>请求响应配对 + 分片重组</td>
+<td>主线 2 核心</td>
+</tr>
+<tr>
+<td><code>msgs/heartbeat.py</code></td>
+<td>128</td>
+<td>应用层心跳与断线判定</td>
+<td>主线 2 重点</td>
+</tr>
+<tr>
+<td><code>msgs/validation.py</code></td>
+<td>64</td>
+<td>数据通道握手（MD5 暗号）</td>
+<td>主线 2</td>
+</tr>
+<tr>
+<td><code>msgs/rtc_inner_req.py</code></td>
+<td>219</td>
+<td>查网络状态、RTT 探测、文件分片传输</td>
+<td>主线 2</td>
+</tr>
+<tr>
+<td><code>msgs/error_handler.py</code></td>
+<td>97</td>
+<td>把机器人错误码翻译成人话</td>
+<td>辅助</td>
+</tr>
+<tr>
+<td><code>webrtc_audio.py</code></td>
+<td>145</td>
+<td>接收音频 + <code>QueuedAudioTrack</code> 发送音频</td>
+<td>主线 3</td>
+</tr>
+<tr>
+<td><code>webrtc_video.py</code></td>
+<td>33</td>
+<td>视频轨回调注册（很薄）</td>
+<td>主线 3</td>
+</tr>
+<tr>
+<td><code>webrtc_audiohub.py</code></td>
+<td>266</td>
+<td>上传/管理/播放机器人本地音频文件</td>
+<td>主线 3</td>
+</tr>
+<tr>
+<td><code>lidar/*</code></td>
+<td>266</td>
+<td>两种雷达点云解码器（WASM / numpy）</td>
+<td>主线 3</td>
+</tr>
+</tbody>
+</table>
+<ol start="4">
+<li>第一主线：把连接建立起来</li>
+</ol>
+<p>4.1 入口：UnitreeWebRTCConnection.__init__</p>
+<p>webrtc_driver.py:24-68。参数看着多，实际分四组：</p>
+<pre><code>UnitreeWebRTCConnection(
+connectionMethod,        # 必填：LocalAP / LocalSTA / Remote
+serialNumber=None,       # 远程必须有；局域网可选（用组播查 IP）
+ip=None,                 # 局域网直连
+username=None, password=None,   # 远程账号；给了就立刻登录拿 token
+aes\_128\_key=None,        # data2=3 固件的每设备密钥
+region=&quot;global&quot;,         # 账号区域：global / cn
+device\_type=&quot;Go2&quot;,       # 机型：决定 AppName 和组播组
+heartbeat\_timeout=7,     # 多少秒没心跳回应算断线
+)
+</code></pre>
+<p>代码思路：构造函数只做“记账”，不发任何网络请求——除了 fetch_token（因为账号密码给了就顺手登录）。真正的连接全部在 await conn.connect() 里。</p>
+<p>注意一个坑：构造函数里如果 fetch_token 失败返回 None，后面 SDP 包里 “token”: None 会被 json.dumps 写成 null。所以账号错误不会立刻抛异常，会在连接阶段才暴露。</p>
+<p>4.2 三种连接方式：connect() 的决策树</p>
+<p>webrtc_driver.py:108-138：</p>
+<pre><code>if Remote:
+   public\_key = fetch\_public\_key(...)        # 云端 RSA 公钥
+   turn\_info  = fetch\_turn\_server\_info(sn, token, public\_key, ...)  # TURN 账号
+   await init\_webrtc(turn\_server\_info)
+elif LocalSTA:
+   if not ip and sn:
+      ip = discover\_ip\_sn(device\_type, sn)\[sn\]   # 组播查 IP
+   await init\_webrtc(ip=ip)
+elif LocalAP:
+   self.ip = &quot;192.168.12.1&quot;                  # 机器人热点固定网关
+   await init\_webrtc(ip=self.ip)
+</code></pre>
+<blockquote>
+<p>思考：为什么 AP 模式 IP 写死？因为机器人开热点时自己就是网关，固定 192.168.12.1。这不是“魔法”，是固件约定。</p>
+</blockquote>
+<p>4.3 init_webrtc()：真正的心脏</p>
+<p>webrtc_driver.py:189-292。按顺序做 7 件事：</p>
+<ol>
+<li>create_webrtc_configuration(turn_info) → 组装 ICE 服务器（TURN + Google STUN）。局域网模式下 turn_server_info=None，ice_servers=[]，直连。</li>
+<li>self.pc = RTCPeerConnection(configuration) → 创建 aiortc 的 PeerConnection。</li>
+<li>WebRTCDataChannel(self, self.pc) → 立刻创建 DataChannel，同时构造 5 个子模块。</li>
+<li>WebRTCAudioChannel / WebRTCVideoChannel → 分别 addTransceiver(“audio”, sendrecv) 和 addTransceiver(“video”, recvonly)。方向很重要：视频只收，音频既能收也能发（所以后来能 addTrack）。</li>
+<li>注册一批事件回调：icegatheringstatechange、iceconnectionstatechange、connectionstatechange、signalingstatechange、track。</li>
+<li>createOffer() → setLocalDescription() → 把 SDP 发信令 → 拿 Answer → setRemoteDescription()。</li>
+<li>await datachannel.wait_datachannel_open() → 一直等到 validation 完成。</li>
+</ol>
+<p>核心重点 1：track 回调里的“丢弃第一帧”</p>
+<pre><code>@self.pc.on(&quot;track&quot;)
+async def on_track(track):
+if track.kind == &quot;video&quot;:
+    await track.recv()                 # 丢弃第一帧
+    await [self.video](http://self.video).track\_handler(track)
+elif track.kind == &quot;audio&quot;:
+    await track.recv()                 # warm-up
+    while True:
+        frame = await track.recv()
+        await [self.audio](http://self.audio).frame\_handler(frame)
+</code></pre>
+<p>为什么丢第一帧？机器人端音视频管道启动时会先吐出不稳定/空帧。这是工程上的“热身”，与 QueuedAudioTrack 的 9 秒静音是同一类问题的两种处理。<br />
+核心重点 2：所有断线信号统一收口到 <em>handle</em>connection_lost(reason)<br />
+def <em>handle</em>connection_lost(self, reason):</p>
+<pre><code>def _handle_connection_lost(self, reason):
+    if self._closing or self._connection_lost: return   # 幂等
+    self._connection_lost = True
+    self.isConnected = False
+    datachannel.data_channel_opened = False
+    datachannel.pub_sub.connection_lost_reason = reason
+    datachannel.heartbeat.stop_heartbeat()
+    datachannel.rtc_inner_req.network_status.stop_network_status_fetch()
+    datachannel.pub_sub.future_resolver.reject_all_pending(
+        ConnectionError(f&quot;WebRTC connection lost: {reason}&quot;))
+    for callback in self.on_disconnect_callbacks: ...
+</code></pre>
+<blockquote>
+<pre><code>这一段解决了&quot;await publish() 永久卡住&quot;的问题。设计上叫单一故障汇聚点：ICE failed、peer closed、data channel closed、心跳超时，全走这里。
+</code></pre>
+<p>_closing 标志防止主动 disconnect() 时误触发回调——这是个细节，没有它你每次正常退出都会收到“连接丢失”告警。</p>
+</blockquote>
+<p>4.4 局域网信令：本项目最精华的部分</p>
+<p>入口 send_sdp_to_local_peer()（unitree_auth.py:260-279）：</p>
+<pre><code>if _probe_tcp_port(ip, 9991):        # 新固件
+    return send_sdp_to_local_peer_new_method(ip, sdp, aes_128_key)
+if _probe_tcp_port(ip, 8081):        # 老固件
+    return send_sdp_to_local_peer_old_method(ip, sdp)
+raise LocalSignalingPortError(ip)
+</code></pre>
+<blockquote>
+<p>为什么要探测端口而不是问用户固件版本</p>
+<p>因为同一个 IP 不同固件暴露的信令端口不同。探测 TCP 端口比让人肉判断固件版本可靠。_probe_tcp_port 用 1.5 秒超时的 socket.create_connection——端口关闭会立刻 RST 返回，只有被防火墙丢弃才会等满超时，所以正常情况很快。</p>
+</blockquote>
+<p>新固件流程（con_notify → con_ing_&lt;path&gt;）</p>
+<p>这是“对暗号”的完整过程，逐行解释 unitree_auth.py:297-352：</p>
+<pre><code># 1. 先要一张&quot;临时公钥 + 路径令牌&quot;
+resp = requests.post(f&quot;http://{ip}:9991/con_notify&quot;)
+decoded = json.loads(base64.b64decode(resp.text).decode())  # 外层是 base64 的 JSON
+data1, data2 = decoded[&quot;data1&quot;], decoded[&quot;data2&quot;]
+
+# 2. data2 决定 data1 用什么钥匙解
+if data2 == 2: data1 = _decrypt_data1_legacy(data1)         # 固件内置静态 AES-GCM key
+elif data2 == 3: data1 = _decrypt_data1_v3(data1, aes_128_key)  # 每设备 AES-128 key
+# data2 == 1 → 明文
+
+# 3. 从解出的 data1 里拆出 RSA 公钥和路径后缀
+public_key_pem = data1[10:-10]
+path_ending    = _calc_local_path_ending(data1)
+
+# 4. 生成本次会话 AES key，把 SDP 用 AES 加密、把 AES key 用 RSA 公钥加密
+body = {&quot;data1&quot;: aes_encrypt(sdp, aes_key),
+        &quot;data2&quot;: rsa_encrypt(aes_key, public_key)}
+
+# 5. 发到动态路径，响应再用会话 AES key 解出 SDP Answer
+resp = requests.post(f&quot;http://{ip}:9991/con_ing_{path_ending}&quot;, json.dumps(body))
+return aes_decrypt(resp.text, aes_key)
+</code></pre>
+<p>这里的设计思想：混合加密</p>
+<ul>
+<li><strong>RSA</strong> 慢但能安全传钥匙；<strong>AES</strong> 快适合传大数据（SDP 文本）。</li>
+<li>典型做法：用 RSA 加密“一次性的 AES key”，用 AES 加密真正内容。项目里远程和本地流程都是这个套路。</li>
+<li>机器人返回一个临时 RSA 公钥，防止每次用固定公钥被重放攻击；<code>path_ending</code> 每次不同，防止重放旧请求。</li>
+</ul>
+<p>data2=2 和 data2=3 的区别（最容易踩的坑）</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>值</td>
+<td>固件</td>
+<td>密钥来源</td>
+<td>代码</td>
+</tr>
+<tr>
+<td>1</td>
+<td>很老</td>
+<td>明文</td>
+<td>直接解 base64</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Go2 &lt;1.1.15 / G1 &lt;1.5.1</td>
+<td>固件里写死的静态 GCM key（16 字节，代码里是数组）</td>
+<td><code>_decrypt_data1_legacy</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Go2 ≥1.1.15 / G1 ≥1.5.1 / 所有 R1, As2, H2</td>
+<td><strong>每台机器人不同</strong>的 AES-128 key，从云端 <code>device/bind/list</code> 的 <code>dev.key</code> 拿</td>
+<td><code>_decrypt_data1_v3</code></td>
+</tr>
+</tbody>
+</table>
+<p>AES-GCM 密文布局（代码里两次用到）：</p>
+<pre><code>[data1 密文 ...][nonce 12 字节][tag 16 字节]
+             ^-28:-16      ^-16
+</code></pre>
+<p><em>calc</em>local_path_ending() 的算法（unitree_auth.py:186-200）：取解密结果最后 10 个字符，两个一组，取每组的第 2 个字符，在 “ABCDEFGHIJ” 里查索引，拼成数字串。这是对 App 行为的逐字复刻，不要试图“优化”它。</p>
+<p>错误设计得很细</p>
+<p>unitree_auth.py:40-145 定义了 6 种异常，每种都把“可能原因 + 怎么修”写进异常消息：</p>
+<ul>
+<li>AesKeyRequiredError：data2=3 但没给 key</li>
+<li>AesKeyRejectedError：key 给了但 GCM 校验失败（key 错）</li>
+<li>LocalSignalingPortError：9991/8081 都不通（IP/电源/网络问题）</li>
+<li>RobotBusyError：机器人回 sdp == “reject”，别的客户端占着</li>
+<li>NoSdpAnswerError：HTTP 成功但没 SDP</li>
+<li>DataChannelTimeoutError：带 peer/ice/channel 三个状态，能定位卡在哪一层</li>
+</ul>
+<blockquote>
+<p>这是值得学的错误设计：异常不是“Connection failed”，而是“哪一层失败 + 为什么 + 下一步做什么”。</p>
+</blockquote>
+<p>4.5 远程信令：云端中继</p>
+<p>Remote 模式的完整链路：</p>
+<pre><code>1. fetch_token(email, password)          → login/email，密码 MD5 后发送
+2. fetch_public_key()                    → system/pubKey（云端 RSA 公钥）
+3. fetch_turn_server_info(sn, token, pk) → webrtc/account
+     生成一次 AES key → RSA 加密后作为 sk → 云端回 AES 加密的 TURN 配置 → 本地解密
+4. createOffer → send_sdp_to_remote_peer
+     webrtc/connect(sn, sk=RSA(AES key), data=AES(SDP)) → 回 AES(SDP Answer)
+</code></pre>
+<p>unitree_<a href="http://cloud.py">cloud.py</a> 的关键设计：</p>
+<ul>
+<li>WAF 对抗：用 curl_cffi.Session(impersonate=“safari17_0”) 模拟真实浏览器 TLS 指纹（JA3）。返回 HTTP 567 或 HTML 而非 JSON 时抛 UnitreeCloudBlockedError，并提示换 chrome120。这不是密码错，别改密码。</li>
+<li>签名：AppSign = md5(APP_SIGN_SECRET + 时间戳ms + uuid)，模仿 App 的请求头。注释明确写了 AppVersion 差一点就会从 code:100 变 code:1003。</li>
+<li>AppName 陷阱：device_type 是“你在操作什么机器人”，AppName 是“账号命名空间”。Go2 → Go2；G1/R1/As2/H2 → 都是 B2（共用账号）。两者不能混为一谈。</li>
+<li>时区补丁：_app_timezone() 专门处理 Windows 中文系统 %Z 返回“中国标准时间”导致 HTTP 头 latin-1 编码失败的问题。这是真实Issue（#58/#65）沉淀下来的代码。</li>
+<li>token 自动刷新：code == 1001 时刷新一次并重放请求（_request 里）。</li>
+</ul>
+<p>4.6 设备发现：multicast_<a href="http://scanner.py">scanner.py</a></p>
+<p>UDP 组播查询端口 10131，回复端口 10134。两个决定能不能发现的变量：</p>
+<ol>
+<li>组播组：Go2 = 231.1.1.1；G1/R1/As2/H2 = 231.1.1.2 和 239.255.1.1。</li>
+<li>查询是否带 SN：老固件随便查都回；V3 固件（G1≥1.5.1、所有 R1/As2/H2）只在查询里带自己的 SN 时才回。</li>
+</ol>
+<p>所以代码里 queries 发两种：不带 SN 的（兼容老固件）+ 带 SN 的（新固件必需）。重复发 3 次（_QUERY_BURST=3）因为 UDP 会丢包。</p>
+<blockquote>
+<p>思考：为什么不对回复按 SN 前缀过滤？代码注释给了答案——前缀不是可靠的机型信号，而且回复端口共享，可能收到别的机器人。调用方自己按目标 SN 匹配更安全。</p>
+</blockquote>
+<p>4.7 导入时的两个“魔法”：__init__.py</p>
+<p>这是最容易被跳过但必须理解的文件。</p>
+<p>Patch 1：固定 aioice 的用户名密码</p>
+<pre><code>class Connection(aioice.Connection):
+    local_username = aioice.utils.random_string(4)     # 类变量！
+    local_password = aioice.utils.random_string(22)
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.local_username = Connection.local_username  # 所有实例共用
+</code></pre>
+<p>为什么要所有连接用同一组 ICE 凭证？因为机器人端固件对 ICE 用户名/密码有假设（大概率写死或只认一组）。aiortc 默认每次随机生成，握手会失败。</p>
+<p>Patch 2：限制 DTLS 证书摘要算法只有 sha-256</p>
+<p>aiortc 1.10 加了额外 SHA 算法后，Unity 版 Go2 会误以为对端支持新 SCTP 格式，而 aiortc 自己不支持 → 握手失败。代码按 aiortc 版本分别 patch（X509_DIGEST_ALGORITHMS 的值类型在 1.11 变了）。</p>
+<blockquote>
+<p>核心重点：这类 patch 说明“第三方库的&rsquo;升级&rsquo;不总是好事”。如果 pip install 后突然连不上，第一反应是检查 aiortc 版本。</p>
+</blockquote>
+<p>4.8 断线检测：为什么必须有心跳</p>
+<p>msgs/<a href="http://heartbeat.py">heartbeat.py</a>：</p>
+<ul>
+<li>每 2 秒发一次 heartbeat 消息（带格式化时间和秒级时间戳）。</li>
+<li>用 time.monotonic() 记录最后响应时间——单调时钟不受系统时间调整影响，这是正确做法。</li>
+<li>超过 7 秒没回应 → 回调到 <em>handle</em>connection_lost。</li>
+<li>定时器回调里先排下一次心跳再检查超时，因为超时回调可能调用 stop_heartbeat()；顺序反了会导致心跳停不下来（代码注释明确写了）。</li>
+<li>lag &gt; 1s 时警告“事件循环被阻塞”并给 4 秒宽限期：如果你在订阅回调里跑重的 CPU 任务，心跳发不出去，机器人会主动踢掉会话。</li>
+</ul>
+<p>设计精髓：机器人端会过期会话但底层连接仍显示正常，所以“连接健康”只能从对端是否应答判断，不能从 WebRTC 状态判断。</p>
+<p>4.9 连接层排障表</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LocalSignalingPortError</code></td>
+<td>IP 错 / 机器人没开机 / 不在同一网段 / 防火墙</td>
+<td>先 <code>ping</code>，再确认 9991 或 8081 通</td>
+</tr>
+<tr>
+<td><code>AesKeyRequiredError</code></td>
+<td>data2=3 固件没传 key</td>
+<td><code>unitree-fetch-aes-key --device-type &lt;机型&gt;</code></td>
+</tr>
+<tr>
+<td><code>AesKeyRejectedError</code></td>
+<td>key 不属于这台机器人 / 复制错</td>
+<td>按 SN 重新取 key</td>
+</tr>
+<tr>
+<td><code>RobotBusyError</code></td>
+<td>手机 App 或另一个脚本占着</td>
+<td>关掉其他客户端；Go2/G1/R1 只支持 1 个</td>
+</tr>
+<tr>
+<td><code>DataChannelTimeoutError</code></td>
+<td>ICE/DTLS 卡住或 validation 没过</td>
+<td>看异常带的 peer/ice/channel 状态判断层次</td>
+</tr>
+<tr>
+<td>云端 HTTP 567 / 返回 HTML</td>
+<td>WAF 拒了 TLS 指纹</td>
+<td><code>UNITREE_CLOUD_IMPERSONATE=chrome120</code></td>
+</tr>
+<tr>
+<td>连上后 <code>code:1003</code></td>
+<td>AppName/请求头不匹配</td>
+<td>检查 <code>region</code> 和 <code>device_type</code></td>
+</tr>
+<tr>
+<td><code>Heartbeat sent X.Xs late</code></td>
+<td>你的代码阻塞事件循环</td>
+<td>重活丢到 executor / subprocess</td>
+</tr>
+</tbody>
+</table>
+<ol start="5">
+<li>第二主线：数据通道 = 项目的神经系统</li>
+</ol>
+<p>5.1 消息总线长什么样</p>
+<p>WebRTCDataChannel.__init__（webrtc_datachannel.py:16-91）做三件事：</p>
+<ol>
+<li>pc.createDataChannel(“data”) 创建通道。</li>
+<li>构造 5 个子模块（pub_sub、heartbeat、validation、rtc_inner_req、雷达 decoder）。</li>
+<li>注册 on(“message”) 异步处理器——所有收到的消息从这里进。</li>
+</ol>
+<p>消息处理分两步，顺序很关键：</p>
+<pre><code>@self.channel.on(&quot;message&quot;)
+async def on_message(message):
+    parsed = json.loads(message) if isinstance(message, str) else self.deal_array_buffer(message)
+    self.pub_sub.run_resolve(parsed_data)     # ① 先配对等待中的 Future / 触发订阅回调
+    await self.handle_response(parsed_data)   # ② 再按 type 分发给内部模块
+</code></pre>
+<p>为什么这个顺序？因为一次 publish() 的响应消息可能同时被两方关心：调用者 await 的 Future（①）和内部状态机（②）。先 resolve 能避免内部处理阻塞业务调用。</p>
+<p>handle_response 是一张按 type 分发的路由表（webrtc_datachannel.py:94-107）：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>type</td>
+<td>交给谁</td>
+</tr>
+<tr>
+<td><code>validation</code></td>
+<td>validation 模块</td>
+</tr>
+<tr>
+<td><code>rtc_inner_req</code></td>
+<td>内部请求模块</td>
+</tr>
+<tr>
+<td><code>heartbeat</code></td>
+<td>心跳模块</td>
+</tr>
+<tr>
+<td><code>errors</code> / <code>add_error</code> / <code>rm_error</code></td>
+<td>错误处理器</td>
+</tr>
+<tr>
+<td><code>err</code></td>
+<td>validation 的错误分支</td>
+</tr>
+</tbody>
+</table>
+<p>5.2 消息的统一格式</p>
+<p>从 pub_sub.publish() 看，所有发出去的消息都是这个结构：</p>
+<pre><code>{
+  &quot;type&quot;: &quot;req&quot;,          // DATA_CHANNEL_TYPE 里的值
+  &quot;topic&quot;: &quot;rt/api/sport/request&quot;,
+  &quot;data&quot;: { ... }          // 可选
+}
+</code></pre>
+<p>“两种通信模型叠在同一条通道上：</p>
+<ul>
+<li>请求-响应（RPC）：type=”req“，带 api_id 和 uuid，等一个 res。</li>
+<li>发布-订阅（Pub/Sub）：type=”subscribe“ 注册，type=”msg“ 持续推送，用 topic 找回调。</li>
+</ul>
+<p>5.3 四种发送方式，别用错</p>
+<p>msgs/pub_<a href="http://sub.py">sub.py</a>：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方法</td>
+<td>是否等回应</td>
+<td>典型用途</td>
+</tr>
+<tr>
+<td><code>publish(topic, data, msg_type, timeout)</code></td>
+<td>✅ 等</td>
+<td>需要知道结果的请求、手写底层消息</td>
+</tr>
+<tr>
+<td><code>publish_request_new(topic, options)</code></td>
+<td>✅ 等</td>
+<td><strong>业务调用主力</strong>：自动构造 header/parameter</td>
+</tr>
+<tr>
+<td><code>publish_without_callback(...)</code></td>
+<td>❌ 发完就走</td>
+<td>状态流：摇杆、开关、订阅指令</td>
+</tr>
+<tr>
+<td><code>subscribe(topic, callback)</code> / <code>unsubscribe(topic)</code></td>
+<td>注册回调</td>
+<td>接收状态：lowstate、sportmodestate</td>
+</tr>
+</tbody>
+</table>
+<p><code>publish_request_new</code> 生成的包（<code>pub_sub.py:112-143</code>）：</p>
+<pre><code>{
+  &quot;header&quot;: {
+    &quot;identity&quot;: {&quot;id&quot;: &lt;generated_id&gt;, &quot;api_id&quot;: options[&quot;api_id&quot;]},
+    &quot;policy&quot;: {&quot;priority&quot;: 1}          # 可选
+  },
+  &quot;parameter&quot;: '&lt;json字符串&gt;'           # 注意：非字符串会被 json.dumps 成字符串
+}
+</code></pre>
+<blockquote>
+<p>重点：parameter 在请求包里是字符串不是对象。所以你读响应时经常要 json.loads(response[&lsquo;data&rsquo;][&lsquo;data&rsquo;])（见 go2 sportmode 示例第 35 行）。这是固件约定，不是 Python 的锅。</p>
+<p>id 的作用：它是响应配对的 key。generated_id = int(time.time()*1000) % 2147483648 + random(0,1000)，毫秒时间戳加随机数，避免短时间重复。</p>
+</blockquote>
+<p>5.4 FutureResolver：请求和响应怎么配对</p>
+<p>这是整个项目最”聪明“的小模块（msgs/future_<a href="http://resolver.py">resolver.py</a>）。</p>
+<p>问题：一条通道上同时飞着很多请求和推送，响应回来时怎么知道对应哪个 await？</p>
+<p><strong>解法</strong>：给每个请求算一个 key：</p>
+<pre><code>key = identifier or f&quot;{message_type} $ {topic}&quot;
+</code></pre>
+<p><code>identifier</code> 从这些地方找（<code>pub_sub.py:64-68</code>）：</p>
+<pre><code>get_nested_field(data, &quot;uuid&quot;)
+or get_nested_field(data, &quot;header&quot;, &quot;identity&quot;, &quot;id&quot;)
+or get_nested_field(data, &quot;req_uuid&quot;)
+</code></pre>
+<p>响应回来时用同样的规则从响应里提取（多找了 <code>info.uuid</code>、<code>info.req_uuid</code>），找到 key 就 <code>future.set_result(message)</code>。</p>
+<p><code>pending_callbacks: dict[key, list[Future]]</code> 用列表而非单个 Future，因为<strong>同一个 key 可能有多个等待者</strong>（比如多个请求用了相同 topic、没有 uuid）。</p>
+<p>三个关键方法：</p>
+<ul>
+<li>reject_all_pending(exception)：断线时让所有等待中的请求立刻抛 ConnectionError，不挂死。</li>
+<li>remove_future(key, future)：超时后把 Future 从等待列表移除，防止内存泄漏。</li>
+<li>run_resolve_for_topic_for_file()：文件传输的响应结构不同（数据在 <a href="http://info.file.data">info.file.data</a>），单独走一套。</li>
+</ul>
+<p>5.5 分片重组：大消息怎么收</p>
+<p>机器人返回大数据（点云、文件）时会拆成多片。future_resolver.py:56-86：</p>
+<pre><code>content_info = message[&quot;data&quot;][&quot;content_info&quot;]
+if content_info[&quot;enable_chunking&quot;]:
+    chunk_index  = content_info[&quot;chunk_index&quot;]
+    total_chunks = content_info[&quot;total_chunk_num&quot;]
+    if chunk_index &lt; total_chunks:
+        chunk_data_storage[key].append(message[&quot;data&quot;][&quot;data&quot;])
+        return                              # 还没收完，不放行 Future
+    else:
+        合并所有分片 → message[&quot;data&quot;][&quot;data&quot;] = 完整数据
+# 收完了才 resolve Future
+</code></pre>
+<p>chunk_index == total_chunks 是最后一片（索引从 1 开始）。这就是 publish() 能”等到一个完整结果“的原因。</p>
+<p>文件传输（rtc_inner_<a href="http://req.py">req.py</a>）同理，但数据在 <a href="http://info.file.data">info.file.data</a>，而且是 base64 字符串，最后 b&rsquo;&rsquo;.join()。</p>
+<p>5.6 二进制消息解析：雷达为什么要特判</p>
+<p>webrtc_datachannel.py:133-170。DataChannel 既能收字符串也能收 bytes。二进制帧的头部用 struct.unpack 解析：</p>
+<p>普通二进制帧:</p>
+<pre><code>[0:2] header_length (uint16)
+[2:4] 保留
+[4:4+header_length] JSON 头（含 topic、data 元信息）
+[4+header_length:] 二进制负载
+雷达专用帧:
+[0:2] = 2, [2:4] = 0   ← 特殊标记
+[0:4] header_length (uint32)
+[4:4+header_length] JSON 头
+[4+header_length:] 点云压缩数据
+</code></pre>
+<p>代码把解析后的二进制塞进 decoded_json[&lsquo;data&rsquo;][&lsquo;data&rsquo;]，然后：</p>
+<ul>
+<li>topic 含 ”utlidar“ → 调 decoder.decode(&hellip;) 得到点云字典</li>
+<li>其他 topic → 原样放 bytes</li>
+</ul>
+<blockquote>
+<p>注意点：deal_array_buffer_for_normal 直接访问 decoded_json[&lsquo;data&rsquo;][&lsquo;data&rsquo;]，如果某个二进制消息的 JSON 头没有 data 字段会 KeyError。这是一个潜在的鲁棒性问题。</p>
+</blockquote>
+<p>5.7 validation：数据通道的”暗号“</p>
+<p>msgs/<a href="http://validation.py">validation.py</a>。流程：</p>
+<ol>
+<li>机器人先发一条 type=validation 消息，data 是一个 key。</li>
+<li>客户端算：md5(”UnitreeGo2_“ + key) → 转 hex → 再 base64 → 发回去。</li>
+<li>机器人回 ”Validation Ok.“ → 触发 on_validate() → 打开业务使用标志、启动心跳和网络状态查询。</li>
+</ol>
+<p>为什么这么设计：防止随便一条 WebRTC 连接就能发控制指令。虽然 MD5 不安全，但这是协议兼容需要，不是安全设计。</p>
+<p>坑：handle_response 里调用了 <a href="http://self.channel">self.channel</a>._setReadyState(”open“)——这是 aiortc 的私有方法。库升级可能改掉它，属于脆弱点。</p>
+<p>5.8 网络状态查询：rtc_inner_<a href="http://req.py">req.py</a></p>
+<p>WebRTCDataChannelNetworkStatus 在 validation 通过后启动，每秒问一次 public_network_status：</p>
+<ul>
+<li>状态 ”Undefined“/”DISCONNECTED“ → 0.5 秒后再问</li>
+<li>ON_4G_CONNECTED → 显示 ”4G“ 并停止查询</li>
+<li>ON_WIFI_CONNECTED → 根据 connectionMethod 显示 ”STA-T“（远程）或 ”STA-L“（局域网），停止查询</li>
+</ul>
+<blockquote>
+<p>思考：为什么查到就停？因为这只是启动时确定”机器人现在走哪条网“，不是持续监控。持续监控交给心跳。</p>
+</blockquote>
+<p>另外 WebRTCChannelProbeResponse 处理机器人发来的 rtt_probe_send_from_mechine，原样回发——这是机器人测延迟用的，客户端不主动发起。</p>
+<p>5.9 错误码翻译</p>
+<p>error_<a href="http://handler.py">handler.py</a>：把 [timestamp, error_source, error_code_int] 三元组翻译成人话。错误码转大写十六进制（integer_to_hex_string），再拼 key app_error_code_100_1 去 <a href="http://constants.app">constants.app</a>_error_messages 查表。</p>
+<p>errors 是数组快照，add_error/rm_error 是单个——代码先把单个包成列表，统一循环处理。这是归一化技巧，值得学。</p>
+<p>5.10 数据通道排障表</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>publish()</code> 一直卡住</td>
+<td>没收到匹配 uuid 的响应 / 连接假死</td>
+<td>加 <code>timeout=5</code>；检查是否 subscribe 错 topic</td>
+</tr>
+<tr>
+<td><code>publish()</code> 抛 <code>ConnectionError</code></td>
+<td>连接已被判定死亡</td>
+<td><code>await conn.reconnect()</code></td>
+</tr>
+<tr>
+<td>订阅没数据</td>
+<td>topic 名错 / 机器人该状态下不推送</td>
+<td>对照 <code>RTC_TOPIC</code>；R1 某些 FSM 状态会停发 sportmodestate</td>
+</tr>
+<tr>
+<td>收到 <code>KeyError: 'data'</code></td>
+<td>二进制帧 JSON 头结构不符预期</td>
+<td>打印原始 message 看结构</td>
+</tr>
+<tr>
+<td>收到错误码 <code>-1</code></td>
+<td>当前机器人状态不允许该操作</td>
+<td>As2 尤其常见，先切回 NormalWalk</td>
+</tr>
+<tr>
+<td>大文件只收到一部分</td>
+<td>分片重组 key 不一致</td>
+<td>确认请求 uuid 和响应 uuid 一致</td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li>第三主线：业务能力</li>
+</ol>
+<p>6.1 控制协议的三件套</p>
+<p>所有运动控制本质上都是：</p>
+<pre><code>await conn.datachannel.pub_sub.publish_request_new(
+RTC\_TOPIC\[&quot;\&lt;topic&gt;&quot;\],                 # 发给哪个服务
+{&quot;api\_id&quot;: \&lt;数字&gt;, &quot;parameter&quot;: {...}} # 让它干什么
+)
+</code></pre>
+<ul>
+<li>topic 是服务地址（如 rt/api/sport/request）。</li>
+<li>api_id 是服务里的具体函数编号。</li>
+<li>parameter 是参数，通常是 JSON 字符串（由 publish_request_new 自动转）。</li>
+</ul>
+<p><a href="http://constants.py">constants.py</a> 就是把这些数字集中起来的”协议字典“。不要背，查表即可。</p>
+<p>6.2 各机型控制方式差异（面试级别的理解）</p>
+<table>
+<thead>
+<tr>
+<th>机型</th>
+<th>控制风格</th>
+<th>关键 api_id</th>
+<th>状态反馈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Go2</td>
+<td>每个动作一个命令 id（站立、挥手、翻滚）</td>
+<td><code>SPORT_CMD</code>：1001~1051</td>
+<td><code>rt/sportmodestate</code> 的 <code>mode</code> / <code>gait_type</code></td>
+</tr>
+<tr>
+<td>Go2 MCF</td>
+<td>同一 topic 但另一套 id（1.1.7+）</td>
+<td><code>SPORT_CMD_MCF</code>：1001~2058</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>G1/R1</td>
+<td><strong>一个 FSM 状态机</strong>，所有持续动作都是切状态</td>
+<td><code>LOCO_API</code>：7001 读 / 7101 写 FSM</td>
+<td><code>rt/lf/sportmodestate</code> 的 <code>fsm_id</code></td>
+</tr>
+<tr>
+<td>As2</td>
+<td>Go2 风格 id，但独立编号</td>
+<td><code>AS2_SPORT_CMD</code></td>
+<td><code>rt/sportmodestate</code> 的 <code>mode</code></td>
+</tr>
+<tr>
+<td>H2</td>
+<td>人形 loco api + 扩展</td>
+<td><code>H2_LOCO_API</code>（7105 速度、7100 当前 FSM api）</td>
+<td><code>fsm_id</code></td>
+</tr>
+<tr>
+<td>所有</td>
+<td>上层手臂动作</td>
+<td><code>ARM_ACTION</code> / <code>H2_ARM_ACTION</code>，api 7106 在 <code>rt/api/arm/request</code></td>
+<td><code>rt/arm/action/state</code></td>
+</tr>
+</tbody>
+</table>
+<p>为什么要 FSM 而不是命令：人形机器人的姿态切换有严格先后约束（比如必须先 Lock 才能跳舞），所以固件把状态机显式暴露出来。Go2 的”动作“是一次性触发，人形的”动作“是持续状态，语义完全不同。</p>
+<p>R1 特别提醒（constants.py:271-304）：</p>
+<ul>
+<li>Run = 811，但 AIR 底盘会被机器人内部重定向到 830。</li>
+<li>状态切换有白名单/黑名单，拒绝时返回 1001；不存在的状态返回 1003。</li>
+<li>Damping = 1 是唯一从任何状态都能进的”急停“。</li>
+<li>某些状态下机器人完全停止推送 sportmodestate，看起来像”卡住“，其实是固件行为。</li>
+</ul>
+<p>H2 特别提醒：上电默认 Passive → FixStand → HybridWalk；SET_VELOCITY 只在 HybridWalk(601)/PhaseWalk(703) 有效；走路控制器有三个，其中 WalkNew(701) 只听摇杆不听 velocity。</p>
+<p>6.3 订阅状态：一次注册，持续收</p>
+<p>def lowstate_callback(message):</p>
+<pre><code>def lowstate_callback(message):
+data = message\[&quot;data&quot;\]          # 注意：解析好的 dict，不是 JSON 字符串
+print(data\[&quot;imu\_state&quot;\]\[&quot;rpy&quot;\])
+conn.datachannel.pub_sub.subscribe(RTC_TOPIC[&quot;LOW_STATE&quot;], lowstate_callback)
+await asyncio.sleep(3600)           # 必须保持事件循环活着
+</code></pre>
+<blockquote>
+<p>重点：subscribe() 内部先注册回调，再发 type=subscribe 消息（pub_sub.py:145-156）。每个 topic 只能有一个回调（dict 覆盖），注册第二个会静默替换第一个。</p>
+</blockquote>
+<p>6.4 视频</p>
+<p>webrtc_<a href="http://video.py">video.py</a> 只有 33 行，因为它只做两件事：addTransceiver(”video“, recvonly) 和 add_track_callback()。真正收帧循环在 webrtc_<a href="http://driver.py">driver.py</a> 的 on_track。</p>
+<p>示例 display_video_<a href="http://channel.py">channel.py</a> 用了一个多线程模式：</p>
+<ul>
+<li>asyncio 事件循环跑在单独线程里（WebRTC 收帧）</li>
+<li>主线程跑 OpenCV 窗口（GUI 不能阻塞事件循环）</li>
+<li>中间用 queue.Queue 传帧</li>
+</ul>
+<p>为什么这样做：OpenCV 的 imshow/waitKey 是阻塞的，如果直接放在 async 回调里会卡死心跳，机器人会掉线。这是”两种阻塞世界“的典型桥接方式。</p>
+<p>还要先 <a href="http://conn.video">conn.video</a>.switchVideoChannel(True) —— 机器人默认不开摄像头流，必须显式发指令。</p>
+<p>6.5 音频：三条路径</p>
+<p>路径 A：收音频（live_recv_<a href="http://audio.py">audio.py</a>）</p>
+<pre><code>conn.audio.switchAudioChannel(True)
+conn.audio.add_track_callback(my_async_callback)   # 回调是 async，收 av.AudioFrame
+</code></pre>
+<p>回调里 <a href="http://frame.to">frame.to</a>_ndarray() 转 numpy，再喂给 PyAudio。</p>
+<p>路径 B：实时发音频 QueuedAudioTrack（webrtc_audio.py:46-145）</p>
+<p>这是设计上最有意思的部分。问题：机器人音频管道在空闲后会丢弃新流开头最多约 8 秒的声音（短音效变静音）。解法：</p>
+<ol>
+<li>构造时先塞 9 秒静音 PCM 进缓冲区（warmup）。</li>
+<li>永不停止：队列空了继续发静音，这样后续 play() 的文件立刻完整播放。</li>
+<li>用 <em>waiters 列表记录”这个文件的最后一个字节偏移“，recv() 里按</em> sent 判断是否发送完，然后 resolve 对应 Future。</li>
+<li>recv() 按 pts 精确睡眠到下一帧时间点——自己实现节拍器，不能让 WebRTC 编码器拿到过快或过慢的数据。</li>
+<li>decode() 用 PyAV 把任意格式重采样成 48kHz/s16/stereo。</li>
+</ol>
+<p>核心重点：play() 返回表示”文件已发送给编码器“，不等于扬声器已播完。所以示例最后还 await asyncio.sleep(1) 再断开。</p>
+<p>路径 C：AudioHub 文件管理（webrtc_<a href="http://audiohub.py">audiohub.py</a>）</p>
+<p>把音频文件上传到机器人本地存储，之后按 UUID 播放。适合一次性音效，不需要 9 秒预热。上传逻辑：MP3 → WAV（44.1kHz）→ base64 → 每 16384 字符分片 → 逐片 api_id=2001 请求。</p>
+<p>6.6 雷达解码</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lidar_decoder_unified.py</code> 是策略模式门面，`set_decoder(”libvoxel“</td>
+<td>”native“)` 切换。</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>native（lidar_decoder_<a href="http://native.py">native.py</a>）：LZ4 解压 + numpy 位运算。把字节里的每个 bit 映射成一个体素坐标 x,y,z，乘 resolution 加 origin 得到真实坐标。代码用 np.nonzero 跳过空字节、用 np.unpackbits 展开 bit，是向量化写法，比 Python 循环快很多。</li>
+<li>libvoxel（lidar_decoder_<a href="http://libvoxel.py">libvoxel.py</a>）：加载随包发布的 libvoxel.wasm，用 wasmtime 跑官方 C++ 解码逻辑。通过 ctypes 把 WASM 线性内存映射成 HEAP8/HEAPU8/HEAPF32 等视图，手动 malloc 输入输出缓冲区，调用导出函数 e。</li>
+</ul>
+<p>为什么保留两套：native 纯 Python 好调试；libvoxel 跟官方算法完全一致（能生成 mesh 的面/UV/索引）。默认用 libvoxel。</p>
+<p>使用流程（lidar_<a href="http://stream.py">stream.py</a>）：</p>
+<pre><code>await conn.datachannel.disableTrafficSaving(True)   # 点云数据量大，先关省流量模式
+conn.datachannel.set_decoder(&quot;libvoxel&quot;)
+conn.datachannel.pub_sub.publish_without_callback(&quot;rt/utlidar/switch&quot;, &quot;on&quot;)
+conn.datachannel.pub_sub.subscribe(&quot;rt/utlidar/voxel_map_compressed&quot;, lidar_callback
+</code></pre>
+<ol start="7">
+<li><a href="http://constants.py">constants.py</a> 怎么读</li>
+</ol>
+<p>它不是逻辑代码，是协议字典。分五类：</p>
+<ol>
+<li>DATA_CHANNEL_TYPE：消息 type 字段的取值（validation/msg/req/heartbeat&hellip;）。</li>
+<li>RTC_TOPIC：topic 字符串常量，比如 LOW_STATE = ”rt/lf/lowstate“。</li>
+<li>命令表：SPORT_CMD、SPORT_CMD_MCF、LOCO_API、AS2_SPORT_CMD、H2_LOCO_API、AUDIO_API、OBSTACLES_AVOID_API、ARM_ACTION。</li>
+<li>状态表：R1_FSM、AS2_FSM、H2_FSM、LOCO_FSM_ERRORS、app_error_messages。</li>
+<li>辅助：MOTOR_NAMES_*（电机数组下标→名字）、sign_byte()（无符号字节转有符号温度）。</li>
+</ol>
+<p>读法：写功能时先找”我要调哪个服务“ → 查 topic → 查 api_id → 查参数格式（注释里写了，如 SET_VELOCITY 的 {”velocity“:[vx,vy,omega],”duration“:&lt;s&gt;}）。</p>
+<p>坑：MOTOR_NAMES_HUMANOID 是 G1 的 29 槽数组，R1 只用其中 20 个槽（下标 0-11、15-18、22-25），中间的槽全是 0。别把数组长度当电机数。</p>
+<ol start="8">
+<li>examples 的通用套路</li>
+</ol>
+<p>几乎所有示例都是这个模板：</p>
+<pre><code>async def main():
+    # 1. 建连接（IP 从环境变量读，方便不改代码）
+    conn = UnitreeWebRTCConnection(WebRTCConnectionMethod.LocalSTA,
+                                   ip=os.environ.get(&quot;UNITREE_ROBOT_IP&quot;, &quot;192.168.8.181&quot;),
+                                   aes_128_key=os.environ.get(&quot;UNITREE_AES_128_KEY&quot;))
+    await conn.connect()
+
+    # 2a. 订阅型：注册回调
+    conn.datachannel.pub_sub.subscribe(RTC_TOPIC[&quot;LOW_STATE&quot;], on_state)
+
+    # 2b. 请求型：await 响应
+    resp = await conn.datachannel.pub_sub.publish_request_new(
+        RTC_TOPIC[&quot;SPORT_MOD&quot;], {&quot;api_id&quot;: SPORT_CMD[&quot;Hello&quot;]})
+    code = resp[&quot;data&quot;][&quot;header&quot;][&quot;status&quot;][&quot;code&quot;]
+
+    # 3. 保持循环活着
+    await asyncio.sleep(3600)
+    # 4. 收尾
+    await conn.disconnect()
+
+asyncio.run(main())
+</code></pre>
+<p>几个值得抄的工程细节：</p>
+<ul>
+<li><a href="http://asyncio.to">asyncio.to</a>_thread(input, &hellip;)：在 async 程序里读键盘，不阻塞事件循环。</li>
+<li>try/finally 里发零摇杆值：控制真实机器人时，退出必须让速度归零；<a href="http://teleop.py">teleop.py</a> 甚至故意不进 Damping，因为退出时机器人站着，Damping 会让它瘫下去。</li>
+<li>速度斜坡（approach()）：按键瞬间不要满速，避免机器人抽搐。</li>
+<li>用 code 判断请求是否被接受，而不是假设一定成功。</li>
+</ul>
+<ol start="9">
+<li>从零写你的第一个脚本（练习路线）</li>
+</ol>
+<ul>
+<li>连通性验证：照抄 examples/go2/data_channel/sportmodestate/<a href="http://sportmodestate.py">sportmodestate.py</a>，只改 IP，能打印状态就算连接成功。</li>
+<li>理解消息结构：在 on_message 里临时加 print(parsed_data)，看每条消息长什么样（看完记得删，日志量很大）。</li>
+<li>发一个安全指令：SPORT_CMD[”Hello“]（挥手），观察响应码。</li>
+<li>改成订阅 + 控制组合：订阅状态，看到 mode == 3 后再发 Move。</li>
+<li>加错误处理：捕获 AesKeyRejectedError、RobotBusyError，用 set_on_disconnect_callback 打印原因。</li>
+<li>加超时：给 publish_request_new 传 timeout=5，体会 TimeoutError。</li>
+<li>进阶：换 R1/G1，用 LOCO_API[”SET_FSM_ID“] 做状态切换，理解 FSM 拒绝码。</li>
+</ul>
+<ol start="10">
+<li>我读代码时发现的值得警惕的地方</li>
+</ol>
+<p>这些不是”错误教程“，是真实代码里的粗糙点。知道它们能省你几小时：</p>
+<ul>
+<li>publish_request_new 缺 api_id 时的分支有 bug（pub_sub.py:117-119）：<br />
+return asyncio.Future().set_exception(Exception(”Please provide app id“))<br />
+set_exception() 返回 None，所以调用者拿到 None，再 .get() 会 AttributeError。应该直接 raise。</li>
+<li>文件上传器没 await（rtc_inner_req.py:136）：<br />
+self.publish(&quot;”, message, DATA_CHANNEL_TYPE[“RTC_INNER_REQ”])<br />
+publish 是 async，这里创建了协程但没执行。Python 会警告 “coroutine was never awaited”，文件其实没发出去。</li>
+<li>WebRTCDataChannelFileDownloader.cancel 缩进错误（rtc_inner_req.py:200）：函数定义在类外，所以 downloader.cancel() 调不到。</li>
+<li>subscribe() 每个 topic 只支持一个回调，后注册会覆盖前一个，没有警告。</li>
+<li>deal_array_buffer_for_normal 假设 decoded_json[“data”] 存在，遇到不同结构的二进制消息会抛 KeyError，被外层 except Exception 吞掉，只留日志。</li>
+<li>cryptography 没在 pyproject.toml 显式声明（unitree_<a href="http://auth.py">auth.py</a> 直接 import），目前靠 aiortc 的传递依赖。如果哪天 aiortc 去掉它，会突然 ModuleNotFoundError。</li>
+<li>addTrack 时机：play_<a href="http://mp3.py">mp3.py</a> 在 await conn.connect() 之后才 conn.pc.addTrack(player)。SDP 已经协商完了，新 track 理论上需要重新协商。目前能工作需要机器人端配合，属于脆弱用法。</li>
+<li>publish() 先 channel.send() 再保存 Future（pub_sub.py:58-70）。当前依赖 asyncio 单线程调度（消息回调要等 await 才执行）所以安全，但结构上应该先注册再发送。</li>
+<li>wait_datachannel_open 用 0.1 秒轮询而不是 asyncio.Event，有点浪费但无害。</li>
+<li>示例里 logging.basicConfig(level=logging.FATAL) 把日志全关了，调试时改成 DEBUG 才能看到加密/Signaling 过程。</li>
+</ul>
+<ol start="11">
+<li>排障速查总表</li>
+</ol>
+<p>按发生顺序排查：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>检查点</th>
+<th>工具/命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>环境</td>
+<td>依赖装全、aiortc 版本</td>
+<td><code>pip show aiortc</code>；看 <code>__init__.py</code> 的 patch 是否生效</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>IP 对、9991/8081 通</td>
+<td><code>ping &lt;ip&gt;</code>；<code>nc -zv &lt;ip&gt; 9991</code></td>
+</tr>
+<tr>
+<td>认证</td>
+<td>AES key 对应 SN</td>
+<td><code>unitree-fetch-aes-key --sn &lt;SN&gt; --quiet</code></td>
+</tr>
+<tr>
+<td>账号</td>
+<td>region / device_type / AppName</td>
+<td>云端的 <code>code:1003</code> 多半是这里错</td>
+</tr>
+<tr>
+<td>占用</td>
+<td>没有第二个客户端</td>
+<td>关掉手机 App</td>
+</tr>
+<tr>
+<td>握手</td>
+<td>validation 完成</td>
+<td>看日志 <code>Data Channel Verification ... OK</code></td>
+</tr>
+<tr>
+<td>业务</td>
+<td>topic / api_id / 参数类型</td>
+<td>对照 <code>constants.py</code> 和示例</td>
+</tr>
+<tr>
+<td>运行</td>
+<td>事件循环没被阻塞</td>
+<td>看 <code>Heartbeat sent ... late</code> 警告</td>
+</tr>
+<tr>
+<td>断线</td>
+<td>回调里重连</td>
+<td><code>set_on_disconnect_callback</code> + <code>reconnect()</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="12">
+<li>怎么继续吃透</li>
+<li>画一张自己的时序图：把 connect() 调用链从头到尾手画一遍（含 con_notify 的加解密），画不出来就回去看第 4 章。</li>
+<li>抓包对照：用 Wireshark 看 9991 端口的 HTTP 内容，跟代码里的 data1/data2 对上。</li>
+<li>故意制造失败：给错 AES key、错 IP、开两个客户端，把异常和日志对上号。</li>
+<li>改一个常量试效果：比如把 heartbeat_timeout 设成 1，看会不会误判。</li>
+<li>读上层 SDK：README 提到的 unitree_webrtc_sdk 是建在这个驱动之上的，看它怎么封装能反推本项目的设计是否够用。</li>
+<li>关注版本：aiortc 升级、Unitree 固件升级都会让协议细节变化；__init__.py 和 unitree_<a href="http://auth.py">auth.py</a> 的注释记录了大量历史坑，改代码前先读注释。</li>
+</ol>
+
+              </div>
+              <div class="toc-container">
+                
+              </div>
+            </div>
+          </article>
+        </div>
+
+        
+          <div class="next-post">
+            <div class="next">下一篇</div>
+            <a href="/post/quick-start/">
+              <h3 class="post-title">
+                Gridea Pro 完全上手指南 —— 从写作到发布，一篇搞定
+              </h3>
+            </a>
+          </div>
+        
+
+        
+
+        <div class="site-footer">
+  Powered by Gridea Pro
+  <a class="rss" href="/feed.xml" target="_blank">
+    <i class="ri-rss-line"></i> RSS
+  </a>
+</div>
+
+      </div>
+    </div>
+
+    <script>
+      hljs.initHighlightingOnLoad()
+
+      let mainNavLinks = document.querySelectorAll(".markdownIt-TOC a");
+
+      // This should probably be throttled.
+      // Especially because it triggers during smooth scrolling.
+      // https://lodash.com/docs/4.17.10#throttle
+      // You could do like...
+      // window.addEventListener("scroll", () => {
+      //    _.throttle(doThatStuff, 100);
+      // });
+      // Only not doing it here to keep this Pen dependency-free.
+
+      window.addEventListener("scroll", event => {
+        let fromTop = window.scrollY;
+
+        mainNavLinks.forEach((link, index) => {
+          let section = document.getElementById(decodeURI(link.hash).substring(1));
+          let nextSection = null
+          if (mainNavLinks[index + 1]) {
+            nextSection = document.getElementById(decodeURI(mainNavLinks[index + 1].hash).substring(1));
+          }
+          if (section.offsetTop <= fromTop) {
+            if (nextSection) {
+              if (nextSection.offsetTop > fromTop) {
+                link.classList.add("current");
+              } else {
+                link.classList.remove("current");    
+              }
+            } else {
+              link.classList.add("current");
+            }
+          } else {
+            link.classList.remove("current");
+          }
+        });
+      });
+
+    </script>
+  <script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: notes v1.2.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>
