@@ -43,24 +43,22 @@
 <meta property="og:title" content="Unitree WebRTC Connect 深度学习笔记" />
 <meta property="og:type" content="article" />
 
-<meta property="og:image" content="/post-images/unitree-webrtc-connect-shen-du-xue-xi-bi-ji.png" />
-
 
 <meta name="description" content="项目版本：pyproject.toml 里是 2.4.1。 笔记覆盖：README.md + unitree_webrtc_connect/ 全部核心代码 + examples/ 代表性示例。 一分钟总览: 这个项目只做一件事：用 Python 冒充 Unitree 官方手机 App，跟机器人建立一条 WebRTC 连接，然后在这条连接上收发控&amp;hellip;">
 <link rel="canonical" href="https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Unitree WebRTC Connect 深度学习笔记","url":"https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/","description":"项目版本：pyproject.toml 里是 2.4.1。 笔记覆盖：README.md + unitree_webrtc_connect/ 全部核心代码 + examples/ 代表性示例。 一分钟总览: 这个项目只做一件事：用 Python 冒充 Unitree 官方手机 App，跟机器人建立一条 WebRTC 连接，然后在这条连接上收发控\u0026hellip;","image":"https://xuyuxin-ql.github.io/post-images/unitree-webrtc-connect-shen-du-xue-xi-bi-ji.png","datePublished":"2026-12-10T00:54:52+08:00","dateModified":"2026-12-14T09:53:35+08:00","author":{"@type":"Person","name":"青笠","url":"https://xuyuxin-ql.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xuyuxin-ql.github.io/images/avatar.png"},"name":"QingLi's World"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Unitree WebRTC Connect 深度学习笔记","url":"https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/","description":"项目版本：pyproject.toml 里是 2.4.1。 笔记覆盖：README.md + unitree_webrtc_connect/ 全部核心代码 + examples/ 代表性示例。 一分钟总览: 这个项目只做一件事：用 Python 冒充 Unitree 官方手机 App，跟机器人建立一条 WebRTC 连接，然后在这条连接上收发控\u0026hellip;","datePublished":"2026-12-10T00:54:52+08:00","dateModified":"2026-12-14T09:56:14+08:00","author":{"@type":"Person","name":"青笠","url":"https://xuyuxin-ql.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://xuyuxin-ql.github.io/images/avatar.png"},"name":"QingLi's World"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xuyuxin-ql.github.io","name":"QingLi's World","position":1},{"@type":"ListItem","item":"https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/","name":"Unitree WebRTC Connect 深度学习笔记","position":2}]}</script>
 <meta property="og:title" content="Unitree WebRTC Connect 深度学习笔记">
 <meta property="og:description" content="项目版本：pyproject.toml 里是 2.4.1。 笔记覆盖：README.md + unitree_webrtc_connect/ 全部核心代码 + examples/ 代表性示例。 一分钟总览: 这个项目只做一件事：用 Python 冒充 Unitree 官方手机 App，跟机器人建立一条 WebRTC 连接，然后在这条连接上收发控&amp;hellip;">
 <meta property="og:url" content="https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="QingLi's World">
-<meta property="og:image" content="https://xuyuxin-ql.github.io/post-images/unitree-webrtc-connect-shen-du-xue-xi-bi-ji.png">
+<meta property="og:image" content="https://xuyuxin-ql.github.io/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/">
 <meta name="twitter:title" content="Unitree WebRTC Connect 深度学习笔记">
 <meta name="twitter:description" content="项目版本：pyproject.toml 里是 2.4.1。 笔记覆盖：README.md + unitree_webrtc_connect/ 全部核心代码 + examples/ 代表性示例。 一分钟总览: 这个项目只做一件事：用 Python 冒充 Unitree 官方手机 App，跟机器人建立一条 WebRTC 连接，然后在这条连接上收发控&amp;hellip;">
-<meta name="twitter:image" content="https://xuyuxin-ql.github.io/post-images/unitree-webrtc-connect-shen-du-xue-xi-bi-ji.png">
+<meta name="twitter:image" content="https://xuyuxin-ql.github.io/images/avatar.png">
 </head>
 <body class="flavor-theme">
 
@@ -215,10 +213,6 @@
     
   </header>
 
-  
-  <div class="article-feature">
-    <img src="/post-images/unitree-webrtc-connect-shen-du-xue-xi-bi-ji.png" alt="Unitree WebRTC Connect 深度学习笔记" />
-  </div>
   
 
   <div class="article-content">
@@ -1404,10 +1398,6 @@ publish 是 async，这里创建了协程但没执行。Python 会警告 “coro
   <nav class="post-nav">
     
     <a href="/post/ming-ling-xie-fazhu-yi-shi-xiang-yu-jian-cha-lei-zhi-ling/" class="post-nav-card post-nav-card--prev">
-      
-      <div class="post-nav-card__img">
-        <img src="/post-images/ming-ling-xie-fazhu-yi-shi-xiang-yu-jian-cha-lei-zhi-ling.png" alt="命令写法、注意事项与检查类指令" loading="lazy" />
-      </div>
       
       <div class="post-nav-card__body">
         <span class="post-nav-card__label meta-text">上一篇</span>
