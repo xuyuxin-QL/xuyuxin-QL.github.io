@@ -2,11 +2,11 @@
 
 > Welcome to my blog
 
-## 小世界
+## 机器人
 
-我亲手塑造养大了视为孩子的人
+他没有身份证，没踏过世间门
 
-- [订阅发售节点的学习](https://xuyuxin-ql.github.io/post/ding-yue-fa-shou-jie-dian-de-xue-xi/): cd ~/ros2_ws colcon build --packages-select py_pubsub 问题： colcon:未找到命令 原因 系统没装colcon 修改（补充安装） sudo apt update sudo apt install python3-colcon-common-extensions cd ~/ros2_ws &hellip;
+- [unitree_webrtc项目第一步笔记](https://xuyuxin-ql.github.io/post/unitreewebrtc-xiang-mu-di-yi-bu-bi-ji/): fatch_aesk_ey.py # Thin shim around `unitree_webrtc_connect.cli`. Lets you run the CLI # straight from a fresh checkout: # python examples/fetch_aes_key.py --email you@ex...
 
 ## 学习
 
