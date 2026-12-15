@@ -15,3 +15,7 @@
 
 - [命令写法、注意事项与检查类指令](https://xuyuxin-ql.github.io/post/ming-ling-xie-fazhu-yi-shi-xiang-yu-jian-cha-lei-zhi-ling/): ssh,for循环,nmap命令的学习
 - [Unitree WebRTC Connect 深度学习笔记](https://xuyuxin-ql.github.io/post/unitree-webrtc-connect-shen-du-xue-xi-bi-ji/): 项目版本：pyproject.toml 里是 2.4.1。 笔记覆盖：README.md + unitree_webrtc_connect/ 全部核心代码 + examples/ 代表性示例。 一分钟总览: 这个项目只做一件事：用 Python 冒充 Unitree 官方手机 App，跟机器人建立一条 WebRTC 连接，然后在这条连接上收发控&hellip;
+
+## 其他文章
+
+- [figma！我是你分手的前任啊](https://xuyuxin-ql.github.io/post/figmawo-shi-ni-fen-shou-de-qian-ren/): 莫名其妙的文笔大发
