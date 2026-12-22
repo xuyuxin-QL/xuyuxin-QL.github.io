@@ -6,6 +6,7 @@
 
 他没有身份证，没踏过世间门
 
+- [各个机器人开发商的链接记录](https://xuyuxin-ql.github.io/post/ge-ge-ji-qi-ren-kai-fa-shang-de-lian-jie-ji-lu/): 智元 首页 松延动力 北京松延动力科技集团股份有限公司官网 加速进化 加速进化 Booster Robotics | 人形机器人与具身开发平台 越疆 [产品中心|协作机器人&hellip;
 - [unitree_webrtc项目(目前构思，待确认)](https://xuyuxin-ql.github.io/post/unitreewebrtc-xiang-mumu-qian-gou-si-dai-que-ren/): 像控制浏览器一样控制我游戏的页面。当控制台与控制台的重叠，操控的是机器人还是他。
 - [unitree_webrtc项目第一步笔记](https://xuyuxin-ql.github.io/post/unitreewebrtc-xiang-mu-di-yi-bu-bi-ji/): fatch_aesk_ey.py # Thin shim around `unitree_webrtc_connect.cli`. Lets you run the CLI # straight from a fresh checkout: # python examples/fetch_aes_key.py --email you@ex...
 
